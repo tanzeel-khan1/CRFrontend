@@ -355,6 +355,7 @@ import { api } from '@/api/apiClient';
 import { MessageSquare, Users, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import ChatBox, { Avatar } from '@/components/chat/ChatBox';
+import PageLoader from '@/components/ui/PageLoader';
 import { io } from "socket.io-client";
 
 const socket = io(import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000', {
@@ -387,7 +388,7 @@ export default function PersonalChat({ currentUser, companies }) {
   }, [currentUser]);
 
   // CONTACTS
-  const { data: contacts = [] } = useQuery({
+  const { data: contacts = [], isLoading: contactsLoading } = useQuery({
     queryKey: ['personal-chat-contacts', currentUser?.email],
     queryFn: async () => {
       if (!currentUser?.email) return [];
@@ -511,7 +512,9 @@ export default function PersonalChat({ currentUser, companies }) {
         </div>
 
         <div className="flex-1 overflow-y-auto">
-          {filteredContacts.length === 0 ? (
+          {contactsLoading ? (
+            <PageLoader label="Loading contacts..." />
+          ) : filteredContacts.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-32 text-muted-foreground text-center">
               <Users className="w-8 h-8 opacity-20 mb-2" />
               <p className="text-xs">No contacts</p>

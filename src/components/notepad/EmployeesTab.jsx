@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { toast } from 'sonner';
+import PageLoader from '@/components/ui/PageLoader';
 
 const STATUS_COLORS = {
   active: 'bg-green-100 text-green-700',
@@ -40,10 +41,10 @@ export default function EmployeesTab({ companyId }) {
   const [sortKey, setSortKey] = useState('name');
   const [sortDir, setSortDir] = useState('asc');
 
-  const { data: employees = [] } = useQuery({
+  const { data: employees = [], isLoading } = useQuery({
     queryKey: ['employees', companyId],
     queryFn: () => companyId ? api.entities.Employee.filter({ company_id: companyId }, '-created_date') : [],
-    initialData: [],
+    enabled: !!companyId,
   });
 
   const createMutation = useMutation({
@@ -182,7 +183,13 @@ export default function EmployeesTab({ companyId }) {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {paginated.length === 0 ? (
+            {isLoading ? (
+              <TableRow>
+                <TableCell colSpan={8}>
+                  <PageLoader label="Loading employees..." />
+                </TableCell>
+              </TableRow>
+            ) : paginated.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={8} className="text-center py-16 text-muted-foreground">
                   <User className="w-8 h-8 mx-auto mb-2 opacity-20" />

@@ -4,6 +4,7 @@ import { Check, Star, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { api } from '@/api/apiClient';
 import { Button } from '@/components/ui/button';
+import PageLoader from '@/components/ui/PageLoader';
 
 export default function AdminFeedback() {
   const queryClient = useQueryClient();
@@ -27,7 +28,7 @@ export default function AdminFeedback() {
         <p className="mt-2 text-sm text-muted-foreground">Review feedback before it is shown on public pages.</p>
       </header>
       {isLoading ? (
-        <p className="py-10 text-sm text-muted-foreground">Loading feedback…</p>
+        <PageLoader label="Loading feedback..." />
       ) : error ? (
         <p role="alert" className="py-10 text-sm text-destructive">{error.message}</p>
       ) : feedback.length === 0 ? (

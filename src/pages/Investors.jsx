@@ -106,14 +106,12 @@ useEffect(() => {
   const { data: investors = [], isLoading } = useQuery({
     queryKey: ['investors', companyId],
     queryFn: () => api.entities.Investor.filter({ company_id: companyId }),
-    initialData: [],
     enabled: !!companyId,
   });
 
   const { data: contracts = [] } = useQuery({
     queryKey: ['contracts', companyId],
     queryFn: () => api.entities.Contract.filter({ company_id: companyId }),
-    initialData: [],
     enabled: !!companyId && isOwner,
   });
 

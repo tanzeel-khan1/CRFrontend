@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import api from "@/api/apiClient";
 import { toast } from "sonner";
+import PageLoader from "@/components/ui/PageLoader";
 import {
   Dialog,
   DialogContent,
@@ -518,7 +519,7 @@ const Event = () => {
 
       {/* Event list */}
       {loading ? (
-        <p className="text-sm text-muted-foreground">Loading events…</p>
+        <PageLoader label="Loading events..." />
       ) : events.length === 0 ? (
         <div className="rounded-lg border border-dashed border-border p-10 text-center">
           <p className="text-sm text-muted-foreground">

@@ -45,7 +45,6 @@ export default function Trash() {
   const { data: items = [], isLoading, isError, error, refetch, isFetching } = useQuery({
     queryKey: ['trash'],
     queryFn: () => api.trash.list(),
-    initialData: [],
   });
 
   const invalidateAll = () => queryClient.invalidateQueries();

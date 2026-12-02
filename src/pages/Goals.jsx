@@ -18,6 +18,7 @@ import { Plus, Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import DeleteConfirmDialog from "@/components/ui/DeleteConfirmDialog";
+import PageLoader from "@/components/ui/PageLoader";
 import { Badge } from "@/components/ui/badge";
 import {
   Select,
@@ -62,7 +63,6 @@ export default function Goals() {
   const { data: goals = [], isLoading } = useQuery({
     queryKey: ["goals"],
     queryFn: () => api.entities.Goal.list("-created_date"),
-    initialData: [],
   });
 
   // 🔹 CREATE
@@ -141,7 +141,7 @@ export default function Goals() {
       {/* List */}
       <div className="border rounded-xl p-4">
         {isLoading ? (
-          <p>Loading...</p>
+          <PageLoader label="Loading goals..." />
         ) : goals.length === 0 ? (
           <p className="text-sm text-muted-foreground">No goals found</p>
         ) : (

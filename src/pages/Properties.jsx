@@ -12,6 +12,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import PageLoader from '@/components/ui/PageLoader';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 const PROPERTY_TYPES = ['House', 'Apartment', 'Villa', 'Plot', 'Commercial', 'Office', 'Other'];
@@ -59,7 +60,6 @@ export default function Properties() {
     queryKey: ['properties', companyId],
     queryFn: () => api.entities.Property.filter({ company_id: companyId }, '-created_date'),
     enabled: !!companyId,
-    initialData: [],
   });
 
   const visibleProperties = useMemo(() => {
@@ -218,10 +218,7 @@ export default function Properties() {
       </section>
 
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center py-16 text-center">
-          <div className="h-9 w-9 animate-pulse rounded-full bg-muted" />
-          <p className="mt-3 text-sm text-muted-foreground">Loading properties...</p>
-        </div>
+        <PageLoader label="Loading properties..." />
       ) : visibleProperties.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border py-16 text-center">
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">

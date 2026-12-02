@@ -63,6 +63,7 @@ export default function ChatBox({ roomId, currentUser, headerContent, onBack }) 
   const [recording, setRecording] = useState(false);
   const [mediaRecorder, setMediaRecorder] = useState(null);
   const [connected, setConnected] = useState(false);
+  const [loadingMessages, setLoadingMessages] = useState(false);
 
   const bottomRef = useRef(null);
   const inputRef = useRef(null);
@@ -71,10 +72,13 @@ export default function ChatBox({ roomId, currentUser, headerContent, onBack }) 
 
   // Load history + connect socket
   useEffect(() => {
-    if (!roomId) { setMessages([]); return; }
+    if (!roomId) { setMessages([]); setLoadingMessages(false); return; }
 
     // Load message history via REST
-    api.entities.ChatMessage.filter({ company_id: roomId }, 'created_date', 200).then(setMessages);
+    setLoadingMessages(true);
+    api.entities.ChatMessage.filter({ company_id: roomId }, 'created_date', 200)
+      .then(setMessages)
+      .finally(() => setLoadingMessages(false));
 
     // Connect socket
     const socket = connectSocket();
@@ -387,7 +391,13 @@ export default function ChatBox({ roomId, currentUser, headerContent, onBack }) 
           </div>
         ))}
 
-        {messages.length === 0 && !searchQuery && (
+        {loadingMessages && (
+          <div className="flex flex-col items-center justify-center h-full gap-3 pt-24" role="status">
+            <div className="h-8 w-8 animate-spin rounded-full border-2 border-muted border-t-primary" />
+            <p className="text-sm text-muted-foreground">Loading messages...</p>
+          </div>
+        )}
+        {!loadingMessages && messages.length === 0 && !searchQuery && (
           <div className="flex flex-col items-center justify-center h-full text-muted-foreground gap-3 pt-24">
             <div className="w-14 h-14 rounded-full bg-muted flex items-center justify-center">
               <Send className="w-6 h-6 opacity-40" />

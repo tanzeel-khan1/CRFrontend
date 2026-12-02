@@ -3,6 +3,7 @@ import { useOutletContext } from 'react-router-dom';
 import { api } from '@/api/apiClient';
 import { Plus, Sparkles, Target, CalendarDays, User, Clock3, Pencil, Trash2 } from 'lucide-react';
 import DeleteConfirmDialog from '@/components/ui/DeleteConfirmDialog';
+import PageLoader from '@/components/ui/PageLoader';
 
 export default function Hpc() {
   const outletContext = useOutletContext() || {};
@@ -22,16 +23,23 @@ export default function Hpc() {
     notes: '',
   });
   const [loading, setLoading] = useState(false);
+  const [listLoading, setListLoading] = useState(true);
   const [editingId, setEditingId] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
 
   const loadItems = async () => {
-    if (!companyId) return;
+    if (!companyId) {
+      setListLoading(false);
+      return;
+    }
+    setListLoading(true);
     try {
       const data = await api.entities.Hpc.filter({ company_id: companyId });
       setItems(Array.isArray(data) ? data : []);
     } catch (error) {
       console.error('Failed to load HPCs', error);
+    } finally {
+      setListLoading(false);
     }
   };
 
@@ -147,7 +155,9 @@ export default function Hpc() {
 
       <div className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
         <div className="space-y-3">
-          {items.length === 0 ? (
+          {listLoading ? (
+            <PageLoader label="Loading HPC initiatives..." />
+          ) : items.length === 0 ? (
             <div className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
               No HPC initiatives added yet.
             </div>

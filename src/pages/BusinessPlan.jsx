@@ -6,6 +6,7 @@ import { Search, Save, CheckCircle, Circle, ChevronDown, ChevronRight } from 'lu
 import { Input } from '@/components/ui/input';
 import NoCompanyBanner from '@/components/ui/NoCompanyBanner';
 import { toast } from 'sonner';
+import PageLoader from '@/components/ui/PageLoader';
 import { format } from 'date-fns';
 
 // ── Section definitions ────────────────────────────────────────────────────────
@@ -87,10 +88,9 @@ export default function BusinessPlan() {
   if (!companyId) return <NoCompanyBanner hasNoCompanies={!companies?.length} />;
 
   // Load all saved sections for this company
-  const { data: savedSections = [] } = useQuery({
+  const { data: savedSections = [], isLoading } = useQuery({
     queryKey: ['business-plan', companyId],
     queryFn: () => api.entities.BusinessPlan.filter({ company_id: companyId }),
-    initialData: [],
     enabled: !!companyId,
   });
 
@@ -156,6 +156,8 @@ export default function BusinessPlan() {
   })).filter(g => g.sections.length > 0);
 
   const totalWritten = SECTIONS.filter(s => getSaved(s.type)?.content?.trim()).length;
+
+  if (isLoading) return <PageLoader label="Loading business plan..." />;
 
   return (
     <div className="flex h-[calc(100vh-80px)] -m-6 bg-background overflow-hidden">

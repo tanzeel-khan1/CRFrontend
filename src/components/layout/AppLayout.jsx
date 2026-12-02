@@ -7,6 +7,7 @@ import Sidebar from './Sidebar';
 import TopBar from './TopBar';
 import CommandPalette from './CommandPalette';
 import InvitationModal from '@/components/invitations/InvitationModal';
+import PageLoader from '@/components/ui/PageLoader';
 
 function useIsDesktop() {
   const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 1024);
@@ -49,7 +50,6 @@ export default function AppLayout() {
     queryKey: ['companies', currentUser?.email],
     queryFn: () => api.entities.Company.list('-created_date'),
     enabled: !!currentUser,
-    initialData: [],
   });
 
   useEffect(() => {
@@ -163,7 +163,11 @@ export default function AppLayout() {
           transition={{ duration: 0.3 }}
           className="p-4 lg:p-6"
         >
-          <Outlet context={{ activeCompany, setActiveCompany: handleSetActiveCompany, companies, currentUser }} />
+          {companiesLoading ? (
+            <PageLoader label="Loading workspace..." />
+          ) : (
+            <Outlet context={{ activeCompany, setActiveCompany: handleSetActiveCompany, companies, currentUser }} />
+          )}
         </motion.div>
       </main>
     </div>

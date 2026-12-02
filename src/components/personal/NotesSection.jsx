@@ -5,6 +5,7 @@ import { Plus, BookOpen, Search, Clock, X } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import NoteEditor from '@/components/notepad/NoteEditor';
 import DeleteConfirmModal from '@/components/notepad/DeleteConfirmModal';
+import PageLoader from '@/components/ui/PageLoader';
 
 const COLOR_DOT = {
   yellow: 'bg-yellow-400', blue: 'bg-blue-400', green: 'bg-green-400',
@@ -51,7 +52,7 @@ export default function NotesSection({ currentUser }) {
   const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
 
-  const { data: personalNotes = [] } = useQuery({
+  const { data: personalNotes = [], isLoading } = useQuery({
     queryKey: ['personal-notes', currentUser?.email],
     queryFn: () => api.entities.Note.filter({ is_personal: true, created_by: currentUser.email }, '-updated_date'),
     enabled: !!currentUser?.email,
@@ -140,7 +141,9 @@ export default function NotesSection({ currentUser }) {
             />
           </div>
 
-          {filtered.length === 0 ? (
+          {isLoading ? (
+            <PageLoader label="Loading notes..." />
+          ) : filtered.length === 0 ? (
             <div className="rounded-3xl border border-dashed border-slate-200  p-10 text-center">
               <BookOpen className="mx-auto mb-4 h-12 w-12" />
               <h3 className="text-lg font-semibold ">No notes yt</h3>

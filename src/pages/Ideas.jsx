@@ -13,6 +13,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 import IdeaCard from '@/components/ideas/IdeaCard';
 import IdeaDetailDialog from '@/components/ideas/IdeaDetailDialog';
+import PageLoader from '@/components/ui/PageLoader';
 
 const COLUMNS = [
   { key: 'new', label: 'New', dot: 'bg-yellow-400' },
@@ -31,18 +32,16 @@ export default function Ideas() {
   const [selectedIdea, setSelectedIdea] = useState(null);
   const [form, setForm] = useState({ title: '', description: '', priority: 'medium', tags: '', status: 'new' });
 
-  const { data: ideas = [] } = useQuery({
+  const { data: ideas = [], isLoading } = useQuery({
     queryKey: ['ideas', companyId],
     queryFn: () => companyId ? api.entities.Idea.filter({ company_id: companyId }, '-created_date') : [],
     enabled: !!companyId,
-    initialData: [],
   });
 
   const { data: allComments = [] } = useQuery({
     queryKey: ['idea-comments-count', companyId],
     queryFn: () => companyId ? api.entities.IdeaComment.filter({ company_id: companyId }) : [],
     enabled: !!companyId,
-    initialData: [],
   });
 
   const createMutation = useMutation({
@@ -83,6 +82,7 @@ export default function Ideas() {
   const getCount = (ideaId) => allComments.filter(c => c.idea_id === ideaId).length;
 
   if (!companyId) return <NoCompanyBanner hasNoCompanies={!companies?.length} />;
+  if (isLoading) return <PageLoader label="Loading ideas..." />;
 
   return (
     <div className="space-y-6">

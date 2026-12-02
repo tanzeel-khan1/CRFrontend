@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import DeleteConfirmDialog from '@/components/ui/DeleteConfirmDialog';
+import PageLoader from '@/components/ui/PageLoader';
 import { toast } from 'sonner';
 
 const CATEGORIES = ['work', 'social', 'finance', 'email', 'shopping', 'other'];
@@ -83,7 +84,7 @@ export default function Passwords() {
   const { data: passwords = [], isLoading } = useQuery({
     queryKey: ['passwords', companyId],
     queryFn: () => companyId ? api.entities.Password.filter({ company_id: companyId }, '-created_date') : [],
-    initialData: [],
+    enabled: !!companyId,
   });
 
   const createMutation = useMutation({
@@ -179,7 +180,7 @@ export default function Passwords() {
       {/* Password List */}
       <div className="bg-card border border-border rounded-xl overflow-hidden">
         {isLoading ? (
-          <div className="flex items-center justify-center py-16 text-muted-foreground text-sm">Loading...</div>
+          <PageLoader label="Loading passwords..." />
         ) : filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-muted-foreground gap-3">
             <KeyRound className="w-10 h-10 opacity-20" />

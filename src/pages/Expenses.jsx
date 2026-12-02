@@ -35,7 +35,7 @@ export default function Expenses() {
   const { data: expenses = [], isLoading } = useQuery({
     queryKey: ['expenses', companyId],
     queryFn: () => companyId ? api.entities.Expense.filter({ company_id: companyId }, '-created_date') : api.entities.Expense.list('-created_date'),
-    initialData: [],
+    enabled: !!companyId,
   });
 
   const logActivity = (action, details) =>

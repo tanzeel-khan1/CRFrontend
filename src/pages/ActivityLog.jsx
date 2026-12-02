@@ -28,7 +28,6 @@ export default function ActivityLog() {
     queryFn: () => companyId
       ? api.entities.Activity.filter({ company_id: companyId }, '-created_date', 50)
       : api.entities.Activity.list('-created_date', 50),
-    initialData: [],
   });
 
   return (

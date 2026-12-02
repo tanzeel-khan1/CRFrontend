@@ -12,6 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { CURRENCIES, formatCurrencyCode } from '@/lib/currency';
+import PageLoader from '@/components/ui/PageLoader';
 
 const CLIENT_STATUSES = ['New', 'Contacted', 'Viewing', 'Negotiating', 'Closed', 'Lost'];
 const STATUS_STYLES = {
@@ -41,7 +42,6 @@ export default function Clients() {
     queryKey: ['clients', companyId],
     queryFn: () => api.entities.Client.filter({ company_id: companyId }, '-created_date'),
     enabled: !!companyId,
-    initialData: [],
     meta: { handledInComponent: true },
   });
   const { data: feedbackStatuses = [] } = useQuery({
@@ -194,10 +194,7 @@ export default function Clients() {
       </section>
 
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center py-16 text-center">
-          <div className="h-9 w-9 animate-pulse rounded-full bg-muted" />
-          <p className="mt-3 text-sm text-muted-foreground">Loading clients...</p>
-        </div>
+        <PageLoader label="Loading clients..." />
       ) : isError ? (
         <div role="alert" className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card py-16 text-center">
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">

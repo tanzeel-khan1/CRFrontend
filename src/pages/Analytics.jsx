@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from 'recharts';
 import { DollarSign, TrendingUp, Percent, ArrowUpRight } from 'lucide-react';
 import { formatCurrency } from '@/lib/currency';
+import PageLoader from '@/components/ui/PageLoader';
 
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
@@ -25,23 +26,25 @@ export default function Analytics() {
   const { activeCompany } = useOutletContext();
   const companyId = activeCompany?.id;
 
-  const { data: investors = [] } = useQuery({
+  const { data: investors = [], isLoading: invLoading } = useQuery({
     queryKey: ['investors-analytics', companyId],
     queryFn: () => companyId ? api.entities.Investor.filter({ company_id: companyId }) : api.entities.Investor.list(),
-    initialData: [],
+    enabled: !!companyId,
   });
 
-  const { data: invoices = [] } = useQuery({
+  const { data: invoices = [], isLoading: invoiceLoading } = useQuery({
     queryKey: ['invoices-analytics', companyId],
     queryFn: () => companyId ? api.entities.Invoice.filter({ company_id: companyId }) : api.entities.Invoice.list(),
-    initialData: [],
+    enabled: !!companyId,
   });
 
-  const { data: expenses = [] } = useQuery({
+  const { data: expenses = [], isLoading: expLoading } = useQuery({
     queryKey: ['expenses-analytics', companyId],
     queryFn: () => companyId ? api.entities.Expense.filter({ company_id: companyId }) : api.entities.Expense.list(),
-    initialData: [],
+    enabled: !!companyId,
   });
+
+  const isLoading = invLoading || invoiceLoading || expLoading;
 
   const totalInvested = investors.reduce((s, i) => s + (i.total_invested || 0), 0);
   const dashboardCurrency = invoices[0]?.currency || activeCompany?.currency || 'USD';
@@ -66,6 +69,10 @@ export default function Analytics() {
         <p className="text-sm text-muted-foreground mt-1">Financial insights and investor performance</p>
       </div>
 
+      {isLoading ? <PageLoader label="Loading analytics..." /> : null}
+
+      {!isLoading && (
+      <>
       {/* Summary */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {[
@@ -152,6 +159,8 @@ export default function Analytics() {
           </div>
         )}
       </div>
+      </>
+      )}
     </div>
   );
 }

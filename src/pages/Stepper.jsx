@@ -405,6 +405,7 @@ import {
   Crown,
 } from 'lucide-react';
 
+import PageLoader from '@/components/ui/PageLoader';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -474,7 +475,6 @@ export default function Stepper() {
   const { data: steps = [], isLoading } = useQuery({
     queryKey: ['steps', companyId],
     queryFn: () => api.entities.Step.filter({ company_id: companyId }),
-    initialData: [],
     enabled: !!companyId,
   });
 
@@ -577,12 +577,7 @@ export default function Stepper() {
         onCreate={openCreate}
       />
 
-      {isLoading && (
-        <div className="flex items-center justify-center py-20 text-muted-foreground">
-          <Loader className="w-5 h-5 animate-spin mr-2" />
-          Loading roadmap...
-        </div>
-      )}
+      {isLoading && <PageLoader label="Loading roadmap..." />}
 
       {!isLoading && steps.length === 0 && (
         <EmptyState onCreate={openCreate} />

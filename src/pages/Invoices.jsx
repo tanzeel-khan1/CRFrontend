@@ -53,7 +53,7 @@ export default function Invoices() {
   const { data: invoices = [], isLoading: invoicesLoading } = useQuery({
     queryKey: ['invoices', companyId],
     queryFn: () => companyId ? api.entities.Invoice.filter({ company_id: companyId }, '-created_date') : api.entities.Invoice.list('-created_date'),
-    initialData: [],
+    enabled: !!companyId,
   });
 
   const defaultCurrency = invoices[0]?.currency || activeCompany.currency || 'USD';

@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Receipt, FileText, Users, FolderOpen, DollarSign, CheckCircle } from 'lucide-react';
 import { format } from 'date-fns';
+import PageLoader from '@/components/ui/PageLoader';
 
 const iconMap = {
   expense: Receipt,
@@ -16,19 +17,21 @@ const iconMap = {
 };
 
 export default function ActivityFeed({ companyId }) {
-  const { data: activities = [] } = useQuery({
+  const { data: activities = [], isLoading } = useQuery({
     queryKey: ['activities', companyId],
     queryFn: () => companyId
       ? api.entities.Activity.filter({ company_id: companyId }, '-created_date', 10)
       : api.entities.Activity.list('-created_date', 10),
-    initialData: [],
+    enabled: !!companyId,
   });
 
   return (
     <div className="bg-card border border-border rounded-xl p-5">
       <h3 className="font-semibold text-sm mb-4">Recent Activity</h3>
       <ScrollArea className="h-72">
-        {activities.length === 0 ? (
+        {isLoading ? (
+          <PageLoader label="Loading activity..." />
+        ) : activities.length === 0 ? (
           <p className="text-sm text-muted-foreground text-center py-8">No activity yet</p>
         ) : (
           <div className="space-y-3">

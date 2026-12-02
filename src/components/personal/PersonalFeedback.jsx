@@ -2,6 +2,7 @@ import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { CheckCircle2, Clock3, MessageSquare, Star, XCircle } from 'lucide-react';
 import { api } from '@/api/apiClient';
+import PageLoader from '@/components/ui/PageLoader';
 
 const STATUS_META = {
   pending: { label: 'Awaiting review', icon: Clock3, className: 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300' },
@@ -52,9 +53,7 @@ export default function PersonalFeedback() {
 
       <div className="space-y-3">
         {isLoading ? (
-          <div className="rounded-xl border border-border bg-card p-8 text-center text-sm text-muted-foreground">
-            Loading client feedback…
-          </div>
+          <PageLoader label="Loading client feedback..." />
         ) : isError ? (
           <div role="alert" className="rounded-xl border border-destructive/30 bg-destructive/5 p-6 text-sm text-destructive">
             {error?.message || 'Unable to load client feedback.'}

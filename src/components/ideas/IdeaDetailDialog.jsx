@@ -20,7 +20,7 @@ export default function IdeaDetailDialog({ idea, currentUser, onClose, onStatusC
   const [subtasks, setSubtasks] = useState([]);
   const queryClient = useQueryClient();
 
-  const { data: comments = [] } = useQuery({
+  const { data: comments = [], isLoading: commentsLoading } = useQuery({
     queryKey: ['idea-comments', idea?.id],
     queryFn: () => api.entities.IdeaComment.filter({ idea_id: idea.id }, 'created_date'),
     enabled: !!idea,
@@ -226,7 +226,10 @@ export default function IdeaDetailDialog({ idea, currentUser, onClose, onStatusC
 
               {/* Comment list */}
               <div className="space-y-4">
-                {comments.length === 0 && (
+                {commentsLoading && (
+                  <p className="text-xs text-muted-foreground pl-10">Loading comments...</p>
+                )}
+                {!commentsLoading && comments.length === 0 && (
                   <p className="text-xs text-muted-foreground pl-10">No comments yet</p>
                 )}
                 {comments.map(c => (

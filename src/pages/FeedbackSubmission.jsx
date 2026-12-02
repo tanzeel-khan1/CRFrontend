@@ -5,6 +5,7 @@ import { Star } from 'lucide-react';
 import { api } from '@/api/apiClient';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
+import PageLoader from '@/components/ui/PageLoader';
 
 export default function FeedbackSubmission() {
   const { token } = useParams();
@@ -28,7 +29,7 @@ export default function FeedbackSubmission() {
       <section className="w-full max-w-xl rounded-3xl border border-border bg-card p-6 shadow-xl sm:p-10">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Ranvola · Client feedback</p>
         {isLoading ? (
-          <p className="mt-8 text-sm text-muted-foreground">Loading your feedback form…</p>
+          <PageLoader label="Loading your feedback form..." />
         ) : error ? (
           <>
             <h1 className="mt-5 font-display text-3xl font-semibold">This feedback link is unavailable</h1>

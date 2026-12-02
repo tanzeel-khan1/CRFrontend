@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api } from '@/api/apiClient';
 import { ArrowUpRight, ArrowDownRight, ChevronRight, TrendingUp, Download } from 'lucide-react';
 import TableSkeleton from '@/components/ui/TableSkeleton';
+import PageLoader from '@/components/ui/PageLoader';
 import { Button } from '@/components/ui/button';
 import { formatCurrency, formatCurrencyCode } from '@/lib/currency';
 import jsPDF from 'jspdf';
@@ -46,13 +47,13 @@ export default function Dashboard() {
   const { data: expenses = [], isLoading: expLoading } = useQuery({
     queryKey: ['expenses', companyId],
     queryFn: () => companyId ? api.entities.Expense.filter({ company_id: companyId }) : [],
-    initialData: [],
+    enabled: !!companyId,
   });
 
   const { data: invoices = [], isLoading: invLoading } = useQuery({
     queryKey: ['invoices', companyId],
     queryFn: () => companyId ? api.entities.Invoice.filter({ company_id: companyId }) : [],
-    initialData: [],
+    enabled: !!companyId,
   });
 
   const isLoading = expLoading || invLoading;
@@ -216,6 +217,8 @@ export default function Dashboard() {
         </div>
       </div>
 
+      {isLoading ? <PageLoader label="Loading dashboard..." /> : (
+      <>
       {/* Welcome + Metric Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {/* Welcome card */}
@@ -367,6 +370,8 @@ export default function Dashboard() {
           </div>
         )}
       </div>
+      </>
+      )}
     </div>
   );
 }

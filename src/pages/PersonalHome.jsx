@@ -16,6 +16,7 @@ import Profile from '@/components/personal/Profile';
 import PersonalNavbar from '../pages/PersonalNavbar';
 import InvitationModal from '@/components/invitations/InvitationModal';
 import GoalsSection from '@/pages/Goals';
+import PageLoader from '@/components/ui/PageLoader';
 
 export default function PersonalHome() {
   const location = useLocation();
@@ -25,7 +26,7 @@ export default function PersonalHome() {
   const [activeCompany, setActiveCompany] = useState(null);
   const [showWelcome, setShowWelcome] = useState(false);
 const [showInvitations, setShowInvitations] = useState(false);
-  const { data: currentUser } = useQuery({
+  const { data: currentUser, isLoading: userLoading } = useQuery({
     queryKey: ['me'],
     queryFn: () => api.auth.me(),
   });
@@ -43,7 +44,7 @@ useEffect(() => {
   }
 }, [currentUser, pendingInvitations]);
 
-  const { data: myCompanies = [] } = useQuery({
+  const { data: myCompanies = [], isLoading: companiesLoading } = useQuery({
     queryKey: ['companies', currentUser?.email],
     queryFn: () => api.entities.Company.list('-created_date'),
     enabled: !!currentUser?.email,
@@ -97,7 +98,7 @@ useEffect(() => {
   const myCompanyIds = myCompanies.map((c) => c.id);
   const selectedCompanyId = activeCompany?.id;
 
-  const { data: allInvoices = [] } = useQuery({
+  const { data: allInvoices = [], isLoading: allInvLoading } = useQuery({
     queryKey: ['personal-invoices', myCompanyIds.join(',')],
     queryFn: async () => {
       if (!myCompanyIds.length) return [];
@@ -111,7 +112,7 @@ useEffect(() => {
     enabled: myCompanyIds.length > 0,
   });
 
-  const { data: allExpenses = [] } = useQuery({
+  const { data: allExpenses = [], isLoading: allExpLoading } = useQuery({
     queryKey: ['personal-expenses', myCompanyIds.join(',')],
     queryFn: async () => {
       if (!myCompanyIds.length) return [];
@@ -125,14 +126,14 @@ useEffect(() => {
     enabled: myCompanyIds.length > 0,
   });
 
-  const { data: selectedInvoices = [] } = useQuery({
+  const { data: selectedInvoices = [], isLoading: selInvLoading } = useQuery({
     queryKey: ['personal-company-invoices', selectedCompanyId],
     queryFn: () =>
       api.entities.Invoice.filter({ company_id: selectedCompanyId }, '-created_date'),
     enabled: !!selectedCompanyId,
   });
 
-  const { data: selectedExpenses = [] } = useQuery({
+  const { data: selectedExpenses = [], isLoading: selExpLoading } = useQuery({
     queryKey: ['personal-company-expenses', selectedCompanyId],
     queryFn: () =>
       api.entities.Expense.filter({ company_id: selectedCompanyId }, '-created_date'),
@@ -142,7 +143,17 @@ useEffect(() => {
   const companyInvoices = selectedCompanyId ? selectedInvoices : allInvoices;
   const companyExpenses = selectedCompanyId ? selectedExpenses : allExpenses;
 
+  const financeLoading = selectedCompanyId
+    ? (selInvLoading || selExpLoading)
+    : (allInvLoading || allExpLoading);
+
   const renderSection = () => {
+    if (userLoading || companiesLoading) {
+      return <PageLoader label="Loading workspace..." />;
+    }
+    if ((activeSection === 'overview' || activeSection === 'financials' || activeSection === 'companies') && financeLoading) {
+      return <PageLoader label="Loading finances..." />;
+    }
     switch (activeSection) {
       case 'overview':
         return (

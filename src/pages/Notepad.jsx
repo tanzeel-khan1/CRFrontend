@@ -9,6 +9,7 @@ import CanvasEditor from '@/components/notepad/CanvasEditor';
 import DeleteConfirmModal from '@/components/notepad/DeleteConfirmModal';
 import { format, isToday, isYesterday } from 'date-fns';
 import NoCompanyBanner from '@/components/ui/NoCompanyBanner';
+import PageLoader from '@/components/ui/PageLoader';
 
 const COLOR_DOT = {
   yellow: 'bg-yellow-400', blue: 'bg-blue-400', green: 'bg-green-400',
@@ -60,10 +61,10 @@ export default function Notepad() {
 
   useEffect(() => { api.auth.me().then(setCurrentUser); }, []);
 
-  const { data: notes = [] } = useQuery({
+  const { data: notes = [], isLoading } = useQuery({
     queryKey: ['notes', companyId],
     queryFn: () => companyId ? api.entities.Note.filter({ company_id: companyId }, '-updated_date') : [],
-    initialData: [],
+    enabled: !!companyId,
   });
 
   const createMutation = useMutation({
@@ -183,7 +184,9 @@ export default function Notepad() {
 
         {/* Notes list */}
         <div className="flex-1 overflow-y-auto">
-          {filtered.length === 0 ? (
+          {isLoading ? (
+            <PageLoader label="Loading notes..." />
+          ) : filtered.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-40 text-muted-foreground px-4 text-center">
               <BookOpen className="w-8 h-8 opacity-20 mb-2" />
               <p className="text-xs">{search ? 'No notes found' : 'No notes yet. Create your first note!'}</p>
