@@ -3,11 +3,16 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
- "scripts": {
-  "dev": "vite",
-  "build": "vite build",
-  "lint": "eslint . --quiet"
-},
+  "scripts": {
+    "dev": "node init && vite",
+    "build": "node init && vite build",
+    "lint": "eslint . --quiet",
+    "preview": "vite preview"
+  },
+  "overrides": {
+    "ws": "^8.23.1",
+    "@grpc/grpc-js": "^1.14.7"
+  },
   "dependencies": {
     "@excalidraw/excalidraw": "^0.17.6",
     "@hello-pangea/dnd": "^17.0.0",
@@ -95,8 +100,5 @@
     "tailwindcss": "^3.4.17",
     "typescript": "^5.8.2",
     "vite": "^6.1.0"
-  },
-  "overrides": {
-    "@grpc/grpc-js": "^1.14.7"
   }
 }
