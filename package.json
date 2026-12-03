@@ -4,15 +4,15 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-  "dev": "vite",
-  "build": "vite build",
-  "lint": "eslint . --quiet",
-  "preview": "vite preview"
-},
+    "dev": "node init && vite",
+    "build": "node init && vite build",
+    "lint": "eslint . --quiet",
+    "preview": "vite preview"
+  },
   "overrides": {
-  "ws": "^8.23.1",
-  "@grpc/grpc-js": "^1.14.7"
-},
+    "ws": "^8.23.1",
+    "@grpc/grpc-js": "^1.14.7"
+  },
   "dependencies": {
     "@excalidraw/excalidraw": "^0.17.6",
     "@hello-pangea/dnd": "^17.0.0",
