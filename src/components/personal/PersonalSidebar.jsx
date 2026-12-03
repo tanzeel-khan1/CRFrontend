@@ -220,7 +220,7 @@ export default function PersonalSidebar({
           </button>
 
           <a
-            href="mailto:Contact@tanzilbuilds.xyz"
+            href="mailto:Ranvola@tanzilbuilds.xyz"
             className="flex items-start gap-2.5 px-2.5 py-2 rounded-lg hover:bg-sidebar-accent transition-colors"
           >
             <Mail className="w-4 h-4 mt-0.5 flex-shrink-0 text-sidebar-foreground/40" />
@@ -229,7 +229,7 @@ export default function PersonalSidebar({
                 Support
               </span>
               <span className="block text-xs text-sidebar-foreground/70 truncate">
-                Contact@tanzilbuilds.xyz
+                Ranvola@tanzilbuilds.xyz
               </span>
             </span>
           </a>
@@ -355,7 +355,7 @@ export default function PersonalSidebar({
           </button>
 
           <a
-            href="mailto:Contact@tanzilbuilds.xyz"
+            href="mailto:Ranvola@tanzilbuilds.xyz"
             className="flex items-start gap-2.5 px-2.5 py-2.5 rounded-lg hover:bg-sidebar-accent transition-colors"
           >
             <Mail className="w-4 h-4 mt-0.5 flex-shrink-0 text-sidebar-foreground/40" />
@@ -364,7 +364,7 @@ export default function PersonalSidebar({
                 Support
               </span>
               <span className="block text-xs text-sidebar-foreground/70 truncate">
-                Contact@tanzilbuilds.xyz
+                Ranvola@tanzilbuilds.xyz
               </span>
             </span>
           </a>
