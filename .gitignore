@@ -1,6 +1,6 @@
 # Dependencies
 node_modules/
-
+.env
 # Build output
 dist/
 build/
@@ -73,6 +73,3 @@ pnpm-debug.log*
 # Editor
 .idea/
 
-# OS files
-.DS_Store
-config.bat
