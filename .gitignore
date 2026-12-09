@@ -1,6 +1,5 @@
 # Dependencies
 node_modules/
-.env
 # Build output
 dist/
 build/
@@ -72,4 +71,4 @@ pnpm-debug.log*
 
 # Editor
 .idea/
-
+config.bat
